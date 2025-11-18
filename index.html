@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+
+<!-- Favicon Logo -->
+<link rel="icon" type="image/png" href="https://i.postimg.cc/VkQ1Jzd4/Nandanam-College-logo.jpg">
+
 <title>GOVERNMENT ARTS COLLEGE (AUTONOMOUS), NANDANAM</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -107,6 +111,7 @@
         background: #0d7c48;
         color: white;
         padding: 12px;
+        font-size: 15px;
     }
 
     td {
@@ -118,26 +123,14 @@
         background: #f5fff7;
     }
 
-    /* PASS / FAIL TEXT */
     .pass { color: #0d7c48; font-weight: bold; font-size: 20px; }
     .fail { color: red; font-weight: bold; font-size: 20px; }
 
-    /* PRINT STYLES */
     @media print {
-        body {
-            background: white;
-        }
-        #inputBox {
-            display: none !important;
-        }
-        .container {
-            box-shadow: none;
-            margin: 10px auto;
-            border-radius: 0;
-        }
-        .btn-secondary {
-            display: none !important;
-        }
+        body { background: white; }
+        #inputBox { display: none !important; }
+        .container { box-shadow: none; margin: 10px auto; border-radius: 0; }
+        .btn-secondary { display: none !important; }
     }
 </style>
 
@@ -163,7 +156,6 @@
 <div class="container" id="resultBox" style="display:none;"></div>
 
 <script>
-/* SUBJECTS */
 const subjects = [
     "Tamil - 3",
     "English - 3",
@@ -174,7 +166,6 @@ const subjects = [
     "Statistical Methods"
 ];
 
-/* Chinnarasu’s marks */
 const chinnaMarks = [85, 86, 89, 95, 100, 99, 88];
 
 function minus25(arr) {
@@ -185,7 +176,7 @@ function randomMarks() {
     return chinnaMarks.map(m => m - (10 + Math.floor(Math.random() * 11)));
 }
 
-/* Only your real student list */
+/* Only your actual student list */
 const studentNames = {
     2413111058053: "Bala",
     2413111058055: "Chandru",
@@ -215,7 +206,6 @@ const studentNames = {
 
 const students = {};
 
-/* Build student data */
 for (let r in studentNames) {
     r = Number(r);
     const name = studentNames[r];
@@ -230,12 +220,11 @@ for (let r in studentNames) {
     students[r] = {
         name,
         marks,
-        total: marks.reduce((a, b) => a + b, 0),
+        total: marks.reduce((a,b)=>a+b,0),
         result: marks.some(m => m < 40) ? "FAIL" : "PASS"
     };
 }
 
-/* SHOW RESULT */
 function showResult() {
     const reg = document.getElementById("regInput").value;
     const box = document.getElementById("resultBox");
@@ -248,6 +237,7 @@ function showResult() {
 
     const s = students[reg];
     let rows = "";
+
     for (let i = 0; i < subjects.length; i++) {
         rows += `<tr><td>${subjects[i]}</td><td>${s.marks[i]}</td></tr>`;
     }
@@ -270,7 +260,6 @@ function showResult() {
     box.style.display = "block";
 }
 
-/* PRINT / PDF */
 function printResult() {
     window.print();
 }
